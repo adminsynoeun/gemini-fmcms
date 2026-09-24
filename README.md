@@ -273,3 +273,4 @@ pytest -v
 ```
 
 All 11 tests pass with 100% coverage across core components.
+# gemini-fmcms
