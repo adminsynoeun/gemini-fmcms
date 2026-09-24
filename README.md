@@ -68,7 +68,7 @@ DEBUG=true
 
 # Server Networking
 SERVER_HOST="0.0.0.0"
-SERVER_PORT=8000
+SERVER_PORT=8090
 API_V1_PREFIX="/api/v1"
 
 # CORS Configuration (JSON array or comma-separated strings)
@@ -95,36 +95,27 @@ AGENT_MAX_SESSION_HISTORY=50
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
-### 1. Activate Environment & Install Dependencies
+### Option A: One-Command Startup (Recommended)
+```bash
+./start.sh
+```
+This automatically activates the local virtual environment (`venv`) and starts the server on port `8090`.
+
+---
+
+### Option B: Manual Virtual Environment Activation
 
 ```bash
-# Using the pre-configured virtual environment
+# 1. Activate the pre-configured virtual environment
 source venv/bin/activate
 
-# Or install dependencies
-pip install -r requirements.txt
-```
-
-### 2. Configure Your Environment
-
-Copy `.env.example` to `.env` (already done by default) and insert your Gemini API Key:
-
-```bash
-cp .env.example .env
-```
-
-### 3. Run the Server
-
-```bash
+# 2. Run the application
 python run.py
-```
 
-Or using `uvicorn` directly:
-
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+# Or via uvicorn:
+uvicorn app.main:app --host 0.0.0.0 --port 8090 --reload
 ```
 
 The service will be live at:
