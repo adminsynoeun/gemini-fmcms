@@ -7,7 +7,7 @@ from app.core.config import Settings
 def test_default_settings():
     settings = Settings()
     assert settings.PROJECT_NAME == "Gemini FMCMS"
-    assert settings.SERVER_PORT == 8000
+    assert settings.SERVER_PORT == 8090
     assert settings.API_V1_PREFIX == "/api/v1"
     assert settings.GEMINI_MODEL in ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
     assert settings.GEMINI_INCLUDE_THOUGHTS is True

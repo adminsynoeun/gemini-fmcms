@@ -25,7 +25,7 @@ class Settings(BaseSettings):
 
     # Server Networking
     SERVER_HOST: str = Field(default="0.0.0.0", description="Server host interface")
-    SERVER_PORT: int = Field(default=8000, description="Server listen port")
+    SERVER_PORT: int = Field(default=8090, description="Server listen port")
     API_V1_PREFIX: str = Field(default="/api/v1", description="Prefix for API version 1")
 
     # CORS Configuration
