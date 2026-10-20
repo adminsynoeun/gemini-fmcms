@@ -1,0 +1,24 @@
+[Unit]
+Description=Gemini FMCMS - Fast Multi-Agent Control & Management Service
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/projects/gemini-fmcms
+EnvironmentFile=/home/ubuntu/projects/gemini-fmcms/.env
+ExecStart=/home/ubuntu/projects/gemini-fmcms/venv/bin/gunicorn -c gunicorn_conf.py app.main:app
+Restart=always
+RestartSec=5s
+KillMode=mixed
+TimeoutStopSec=30
+
+# Security and resource limits
+LimitNOFILE=65536
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

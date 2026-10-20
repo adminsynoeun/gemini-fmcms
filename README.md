@@ -319,3 +319,55 @@ pytest -v
 ```
 
 All 17 tests pass with 100% coverage across core components.
+
+---
+
+## 🚀 Production Deployment Guide
+
+For running Gemini FMCMS reliably in a 24/7 production environment on this Linux server:
+
+### Method 1: Systemd Service (Recommended)
+This method runs Gemini FMCMS as a native Linux background daemon managed by systemd with auto-restart on crash and auto-boot on server restart.
+
+#### 1. Deploy with the Automated Script:
+```bash
+./deploy.sh
+```
+
+#### 2. Manual Systemd Commands:
+```bash
+# Check service status
+sudo systemctl status gemini-fmcms
+
+# View live real-time logs
+sudo journalctl -u gemini-fmcms -f
+
+# Restart service (e.g. after code updates)
+sudo systemctl restart gemini-fmcms
+
+# Stop service
+sudo systemctl stop gemini-fmcms
+```
+
+---
+
+### Method 2: Standalone Production Mode
+Run directly with Gunicorn and 4 Uvicorn asynchronous workers:
+```bash
+./start-prod.sh
+```
+
+---
+
+### Method 3: Containerized Deployment (Docker Compose)
+Build and run Gemini FMCMS as an isolated Docker container:
+```bash
+# Build and start in background
+docker compose up -d --build
+
+# View container logs
+docker compose logs -f
+
+# Stop container
+docker compose down
+```
