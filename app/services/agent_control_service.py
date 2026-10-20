@@ -34,10 +34,12 @@ class AgentControlService:
         settings: Settings,
         gemini_service: GeminiService,
         session_manager: SessionManager,
+        db_service: Optional[Any] = None,
     ):
         self.settings = settings
         self.gemini = gemini_service
         self.sessions = session_manager
+        self.db = db_service
         self.status = AgentStatus.IDLE
         self.start_time = time.time()
         self.agent_id = f"fmcms-agent-{int(self.start_time)}"
@@ -63,6 +65,11 @@ class AgentControlService:
             AgentCapability(
                 name="mission_control_actions",
                 description="Executes control commands, system diagnostics, and contextual analysis",
+                enabled=True,
+            ),
+            AgentCapability(
+                name="fabric_control_database",
+                description="Direct SQL Server integration (fc_enterprise) with 50 manufacturing tables and AI Text-to-SQL reasoning",
                 enabled=True,
             ),
         ]
@@ -304,6 +311,39 @@ class AgentControlService:
                     thinking_process="Gathered runtime diagnostics, active sessions, and client connectivity.",
                     result=status.model_dump(),
                     message="System diagnostics retrieved",
+                    duration_ms=round(duration_ms, 2),
+                )
+
+            elif action == "database_status":
+                if not self.db:
+                    raise ValueError("Database service is not configured on Agent Controller.")
+                db_stat = self.db.check_status()
+                duration_ms = (time.perf_counter() - start_time) * 1000.0
+                return AgentActionResponse(
+                    success=db_stat.connected,
+                    action=action,
+                    status=AgentStatus.IDLE,
+                    thinking_process=f"Checked SQL Server connection to {self.settings.DB_DATABASE} at {db_stat.host}:{db_stat.port}.",
+                    result=db_stat.model_dump(),
+                    message="Database status retrieved successfully",
+                    duration_ms=round(duration_ms, 2),
+                )
+
+            elif action == "query_database":
+                if not self.db:
+                    raise ValueError("Database service is not configured on Agent Controller.")
+                sql = request.parameters.get("query") if request.parameters else None
+                if not sql:
+                    raise ValueError("Parameter 'query' is required for query_database action.")
+                res = self.db.execute_safe_query(sql)
+                duration_ms = (time.perf_counter() - start_time) * 1000.0
+                return AgentActionResponse(
+                    success=True,
+                    action=action,
+                    status=AgentStatus.IDLE,
+                    thinking_process=f"Executed read-only SQL query: {sql} ({res.row_count} rows in {res.execution_time_ms}ms)",
+                    result=res.model_dump(),
+                    message=f"Query executed successfully, returned {res.row_count} rows",
                     duration_ms=round(duration_ms, 2),
                 )
 

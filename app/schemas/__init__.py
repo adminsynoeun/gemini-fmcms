@@ -17,6 +17,17 @@ from app.schemas.agent import (
     AgentActionResponse,
 )
 
+from app.schemas.database import (
+    TableColumn,
+    TableSummary,
+    TableDetail,
+    DatabaseStatus,
+    SqlQueryRequest,
+    SqlQueryResponse,
+    DatabaseAskRequest,
+    DatabaseAskResponse,
+)
+
 __all__ = [
     "APIResponse",
     "ErrorResponse",
@@ -31,4 +42,12 @@ __all__ = [
     "AgentState",
     "AgentActionRequest",
     "AgentActionResponse",
+    "TableColumn",
+    "TableSummary",
+    "TableDetail",
+    "DatabaseStatus",
+    "SqlQueryRequest",
+    "SqlQueryResponse",
+    "DatabaseAskRequest",
+    "DatabaseAskResponse",
 ]

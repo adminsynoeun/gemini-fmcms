@@ -87,6 +87,11 @@ def create_app() -> FastAPI:
                 "sessions": f"{settings.API_V1_PREFIX}/chat/sessions",
                 "agent_status": f"{settings.API_V1_PREFIX}/agent/status",
                 "agent_action": f"{settings.API_V1_PREFIX}/agent/action",
+                "database_status": f"{settings.API_V1_PREFIX}/database/status",
+                "database_tables": f"{settings.API_V1_PREFIX}/database/tables",
+                "database_query": f"{settings.API_V1_PREFIX}/database/query",
+                "database_ask": f"{settings.API_V1_PREFIX}/database/ask",
+                "database_ask_stream": f"{settings.API_V1_PREFIX}/database/ask/stream",
             },
         }
 

@@ -56,11 +56,11 @@ class Settings(BaseSettings):
         description="Google Gemini API key for official google-genai SDK",
     )
     GEMINI_MODEL: str = Field(
-        default="gemini-3.5-flash",
+        default="gemini-3.8-flash",
         description="Default Gemini model to use for agent reasoning",
     )
     GEMINI_FALLBACK_MODEL: str = Field(
-        default="gemini-3.6-flash",
+        default="gemini-3.5-flash",
         description="Fallback Gemini model if primary is unavailable",
     )
     GEMINI_TEMPERATURE: float = Field(
@@ -100,6 +100,48 @@ class Settings(BaseSettings):
     AGENT_MAX_SESSION_HISTORY: int = Field(
         default=50,
         description="Maximum number of historical conversation turns to retain per session",
+    )
+
+    # Fabric Control Database Settings
+    DB_CONNECTION: str = Field(
+        default="sqlserver",
+        description="Database connection driver type (sqlserver)",
+    )
+    DB_HOST: str = Field(
+        default="127.0.0.1",
+        description="Database server hostname or IP address",
+    )
+    DB_PORT: int = Field(
+        default=12433,
+        description="Database port",
+    )
+    DB_FALLBACK_PORT: int = Field(
+        default=14333,
+        description="Fallback database port if DB_PORT connection fails",
+    )
+    DB_DATABASE: str = Field(
+        default="fc_enterprise",
+        description="Database catalog name",
+    )
+    DB_USERNAME: str = Field(
+        default="sa",
+        description="Database username",
+    )
+    DB_PASSWORD: str = Field(
+        default="TL404@2026$@@",
+        description="Database user password",
+    )
+    DB_SCHEMA: str = Field(
+        default="dbo",
+        description="Default schema namespace",
+    )
+    DB_QUERY_TIMEOUT: int = Field(
+        default=25,
+        description="SQL query timeout in seconds",
+    )
+    DB_MAX_ROWS: int = Field(
+        default=100,
+        description="Maximum rows to return in an agent query response",
     )
 
 

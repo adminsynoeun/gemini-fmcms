@@ -9,8 +9,11 @@ def test_default_settings():
     assert settings.PROJECT_NAME == "Gemini FMCMS"
     assert settings.SERVER_PORT == 8090
     assert settings.API_V1_PREFIX == "/api/v1"
-    assert settings.GEMINI_MODEL in ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
+    assert settings.GEMINI_MODEL in ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
     assert settings.GEMINI_INCLUDE_THOUGHTS is True
+    assert settings.DB_CONNECTION == "sqlserver"
+    assert settings.DB_DATABASE == "fc_enterprise"
+    assert settings.DB_USERNAME == "sa"
 
 
 def test_cors_origins_parsing():

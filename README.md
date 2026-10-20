@@ -257,7 +257,53 @@ curl -X POST http://localhost:8000/api/v1/agent/action \
 
 ---
 
-### 5. Session Management
+### 5. Fabric Control Database & Text-to-SQL
+Interact with the live Fabric Control SQL Server database (`fc_enterprise`) containing 50 tables:
+
+#### Check Database Connectivity:
+```bash
+curl -X GET http://localhost:8090/api/v1/database/status
+```
+
+#### List All 50 Base Tables:
+```bash
+curl -X GET http://localhost:8090/api/v1/database/tables
+```
+
+#### Inspect Table Schema & Sample Records:
+```bash
+curl -X GET "http://localhost:8090/api/v1/database/tables/purchase_orders?samples=3"
+```
+
+#### Execute Safe Read-Only SQL Query:
+```bash
+curl -X POST http://localhost:8090/api/v1/database/query \
+  -H "Content-Type: application/json" \
+  -d '{"query": "SELECT TOP 5 id, name, code FROM buyers", "max_rows": 5}'
+```
+
+#### Ask Natural Language Questions (Text-to-SQL with AI Synthesis):
+```bash
+curl -X POST http://localhost:8090/api/v1/database/ask \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "How many purchase orders are there in each status?",
+    "include_thinking": true
+  }'
+```
+
+#### Real-time SSE Streaming of Reasoning, SQL, and Answers:
+```bash
+curl -N -X POST http://localhost:8090/api/v1/database/ask/stream \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "Show me the top 3 buyers and explain their recent orders."
+  }'
+```
+
+---
+
+### 6. Session Management
 - `GET /api/v1/chat/sessions`: List all active sessions
 - `GET /api/v1/chat/sessions/{session_id}`: Retrieve message history & thoughts
 - `DELETE /api/v1/chat/sessions/{session_id}`: Delete session context
@@ -266,11 +312,10 @@ curl -X POST http://localhost:8000/api/v1/agent/action \
 
 ## 🧪 Testing
 
-The repository comes with a full automated test suite covering configuration validation, endpoints, thinking extraction, multi-turn history continuity, and SSE streaming:
+The repository comes with a full automated test suite covering configuration validation, database integration, endpoints, thinking extraction, multi-turn history continuity, and SSE streaming:
 
 ```bash
 pytest -v
 ```
 
-All 11 tests pass with 100% coverage across core components.
-# gemini-fmcms
+All 17 tests pass with 100% coverage across core components.
